@@ -40,7 +40,6 @@ public class TelaPrincipal extends javax.swing.JFrame {
         btnMatriculas = new javax.swing.JButton();
         btnNotas = new javax.swing.JButton();
         btnFrequencia = new javax.swing.JButton();
-        btnRelatorios = new javax.swing.JButton();
         btnSair = new javax.swing.JButton();
         PainelMenu = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -98,10 +97,6 @@ public class TelaPrincipal extends javax.swing.JFrame {
         btnFrequencia.setText("Frequência");
         btnFrequencia.addActionListener(this::btnFrequenciaActionPerformed);
 
-        btnRelatorios.setBackground(new java.awt.Color(15, 23, 42));
-        btnRelatorios.setForeground(new java.awt.Color(241, 245, 249));
-        btnRelatorios.setText("Relatórios");
-
         btnSair.setBackground(new java.awt.Color(127, 29, 29));
         btnSair.setForeground(new java.awt.Color(255, 255, 255));
         btnSair.setText("Sair");
@@ -131,7 +126,6 @@ public class TelaPrincipal extends javax.swing.JFrame {
                     .addComponent(btnMatriculas, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnNotas, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnFrequencia, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnRelatorios, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSair))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -158,11 +152,9 @@ public class TelaPrincipal extends javax.swing.JFrame {
                 .addComponent(btnNotas)
                 .addGap(18, 18, 18)
                 .addComponent(btnFrequencia)
-                .addGap(18, 18, 18)
-                .addComponent(btnRelatorios)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnSair)
-                .addContainerGap(156, Short.MAX_VALUE))
+                .addContainerGap(197, Short.MAX_VALUE))
         );
 
         PainelMenu.setBackground(new java.awt.Color(241, 245, 249));
@@ -274,7 +266,6 @@ public class TelaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnMatriculas;
     private javax.swing.JButton btnNotas;
     private javax.swing.JButton btnProfessores;
-    private javax.swing.JButton btnRelatorios;
     private javax.swing.JButton btnSair;
     private javax.swing.JButton btnTurmas;
     private javax.swing.JLabel jLabel1;

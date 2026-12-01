@@ -1,23 +1,24 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+
 package view;
 
-/**
- *
- * @author kaua_santos154
- */
-public class TelaAlunos extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TelaAlunos.class.getName());
+import model.Aluno;
+import model.AlunoRepositorio;
+import javax.swing.JOptionPane;
 
-    /**
-     * Creates new form TelaAlunos
-     */
+public class TelaAlunos extends javax.swing.JFrame {
+
+    private static final java.util.logging.Logger logger =
+            java.util.logging.Logger.getLogger(TelaAlunos.class.getName());
+
+    // Repositório compartilhado
+    private AlunoRepositorio repositorio = AlunoRepositorio.getInstancia();
+
+    // Construtor da tela
     public TelaAlunos() {
         initComponents();
+        setLocationRelativeTo(null);
     }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -41,7 +42,6 @@ public class TelaAlunos extends javax.swing.JFrame {
         lblUsuario4 = new javax.swing.JLabel();
         lblUsuario3 = new javax.swing.JLabel();
         lblUsuario7 = new javax.swing.JLabel();
-        painelFundo = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -164,51 +164,60 @@ public class TelaAlunos extends javax.swing.JFrame {
                 .addContainerGap(31, Short.MAX_VALUE))
         );
 
-        painelFundo.setBackground(new java.awt.Color(15, 23, 42));
-        painelFundo.setPreferredSize(new java.awt.Dimension(900, 550));
-
-        javax.swing.GroupLayout painelFundoLayout = new javax.swing.GroupLayout(painelFundo);
-        painelFundo.setLayout(painelFundoLayout);
-        painelFundoLayout.setHorizontalGroup(
-            painelFundoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 723, Short.MAX_VALUE)
-        );
-        painelFundoLayout.setVerticalGroup(
-            painelFundoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 511, Short.MAX_VALUE)
-        );
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(painelFundo, javax.swing.GroupLayout.PREFERRED_SIZE, 723, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(185, 185, 185)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(201, Short.MAX_VALUE)))
+                .addGap(281, 281, 281)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(282, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(painelFundo, javax.swing.GroupLayout.PREFERRED_SIZE, 511, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 6, Short.MAX_VALUE))
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layout.createSequentialGroup()
-                    .addGap(83, 83, 83)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 295, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(139, Short.MAX_VALUE)))
+                .addGap(108, 108, 108)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 295, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(159, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
+ String nome = txtNome.getText();
+    String cpf = txtCpf.getText();
+    String dataNascimento = txtDataNascimento.getText();
+    String telefone = txtTelefone.getText();
+    String email = txtEmail.getText();
 
+    if (nome.isEmpty() || cpf.isEmpty() || dataNascimento.isEmpty()
+            || telefone.isEmpty() || email.isEmpty()) {
+
+        JOptionPane.showMessageDialog(this,
+                "Preencha todos os campos!");
+
+    } else {
+
+        Aluno aluno = new Aluno();
+
+        aluno.setNome(nome);
+        aluno.setCpf(cpf);
+        aluno.setDataNascimento(dataNascimento);
+        aluno.setTelefone(telefone);
+        aluno.setEmail(email);
+
+        repositorio.adicionar(aluno);
+
+        JOptionPane.showMessageDialog(this,
+                "Aluno cadastrado com sucesso!");
+
+        txtNome.setText("");
+        txtCpf.setText("");
+        txtDataNascimento.setText("");
+        txtTelefone.setText("");
+        txtEmail.setText("");
+    }
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void txtNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNomeActionPerformed
@@ -265,7 +274,6 @@ public class TelaAlunos extends javax.swing.JFrame {
     private javax.swing.JLabel lblUsuario4;
     private javax.swing.JLabel lblUsuario5;
     private javax.swing.JLabel lblUsuario7;
-    private javax.swing.JPanel painelFundo;
     private javax.swing.JTextField txtCpf;
     private javax.swing.JTextField txtDataNascimento;
     private javax.swing.JTextField txtEmail;

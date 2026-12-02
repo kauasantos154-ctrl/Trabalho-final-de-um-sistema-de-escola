@@ -12,9 +12,7 @@ public class ConsultaAlunos extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ConsultaAlunos.class.getName());
 
-    /**
-     * Creates new form ConsultaAlunos
-     */
+   
     public ConsultaAlunos() {
         initComponents();
     }
